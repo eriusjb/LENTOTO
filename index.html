@@ -514,9 +514,9 @@ const KX0=0,KX1=3.0,KZ0=-2.55,KZ1=-.25;
   for(let i=0;i<6;i++){const a=new THREE.Mesh(new THREE.TorusGeometry(.1,.015,4,8,Math.PI),mat(r));a.position.set(-.42+i*.17,.62,.26);add(a,g)}box(1.0,.03,.03,r,0,.72,.26,{par:g});for(const s of[-1,1])box(.03,.32,.5,r,s*.5,.56,0,{par:g});
   box(.95,.08,.5,'#f4f0e6',0,.46,0,{par:g});sph(.13,'#f6eef0',-.25,.6,.12,{par:g});box(.3,.26,.1,'#e8b9b0',.2,.62,.16,{par:g,rx:-.2});col(KX1-.38,KZ0+.75,.6,1.05)}
  for(const[x,z]of[[KX1-.55,KZ0+1.45],[KX1-.35,KZ0+1.35]])cyl(.17,.13,.32,'#c9a26a',x,.16,z,8);
- // grande armoire noire, peluches dessus
- {const g=grp(KX1-.3,0,-.95,-Math.PI/2);box(1.0,2.0,.55,'#24272b',0,1.0,0,{par:g});box(1.06,.06,.6,'#1c1e22',0,2.03,0,{par:g});box(.01,1.8,.01,'#111',0,1.0,-.28,{par:g});for(const x of[-.25,.25])for(const y of[.55,1.45])box(.4,.7,.02,'#2c3035',x,y,-.28,{par:g,shadow:false});
-  sph(.2,'#f4f0e8',-.2,2.2,0,{par:g});box(.4,.18,.3,'#3a3a3a',.2,2.15,0,{par:g});col(KX1-.3,-.95,.58,1.04)}
+ // grand meuble bleu, collé au mur côté salon à côté de la petite bibliothèque, peluches dessus
+ {const g=grp(2.57,0,KZ1-.3,0);box(.85,2.0,.55,'#24365a',0,1.0,0,{par:g});box(.9,.06,.6,'#1c2a48',0,2.03,0,{par:g});box(.01,1.8,.01,'#111a2c',0,1.0,-.28,{par:g});for(const x of[-.21,.21])for(const y of[.55,1.45])box(.34,.7,.02,'#2c4068',x,y,-.28,{par:g,shadow:false});for(const x of[-.04,.04])box(.015,.12,.02,'#c9a26a',x,1.0,-.3,{par:g,shadow:false});
+  sph(.2,'#f4f0e8',-.18,2.2,0,{par:g});box(.35,.18,.3,'#3a3a3a',.2,2.15,0,{par:g});col(2.57,KZ1-.3,.85,.58)}
  // bibliothèque basse pleine de livres, contre le mur côté salon
  {const g=grp(1.65,0,KZ1-.18,Math.PI);box(.95,1.05,.32,'#7a5434',0,.525,0,{par:g});const bc=['#c0392b','#f2b632','#1c3d8c','#e8e2d0','#3fae5a','#e86aa6','#d98a3e','#4a8ac0'];for(let s=0;s<3;s++)for(let i=0;i<12;i++)box(.06,.26,.22,bc[(i*3+s)%8],-.4+i*.072,.2+s*.33,-.04,{par:g,shadow:false});col(1.65,KZ1-.18,1.0,.36)}
  box(.2,RH,.25,'#fbfaf6',1.03,RH/2,KZ1-.12);col(1.03,KZ1-.12,.2,.25);
@@ -733,6 +733,8 @@ const PROJ={on:false};{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.9),ne
 /* ---------- boucle ---------- */
 const WALLM=mat(WALL),WALLF=new THREE.MeshLambertMaterial({color:WALL,flatShading:true,transparent:true,opacity:.12,depthWrite:false});
 const WALLS=[],CEILS=[],FADED=[],camRay=new THREE.Raycaster(),CT={x:6.6,z:1.1};let ZM=1;
+// même trame de parquet partout : UV calées sur le monde, à l'échelle du salon
+scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||!o.material||o.material.map!==parquet||o.geometry.type!=='PlaneGeometry')return;const pa=o.geometry.attributes.position,uv=o.geometry.attributes.uv,v=new THREE.Vector3();for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i);o.localToWorld(v);uv.setXY(i,v.x/(SX1-SX0),1-v.z/(SZ1-SZ0))}uv.needsUpdate=true});
 const CUT=[];for(const g of SEGS){const ms=[];g.traverse(o=>{if(o.isMesh)ms.push(o)});CUT.push({b:new THREE.Box3().setFromObject(g),ms})}
 scene.traverse(o=>{if(!o.isMesh)return;if(o.material===WALLM&&o.parent===scene){WALLS.push(o);CUT.push({b:new THREE.Box3().setFromObject(o),ms:[o]})}const wp=new THREE.Vector3();o.getWorldPosition(wp);if(o.userData.ceil)CEILS.push(o);else if(o.geometry.type==='PlaneGeometry'&&wp.y>2.9&&Math.abs(o.rotation.x-Math.PI/2)<.01)CEILS.push(o);else if(wp.y>RH-.06&&o.geometry.type==='CylinderGeometry'&&wp.y<RH)CEILS.push(o)});
 // murs bas façon « Sims » : chaque morceau de mur est coupé à hauteur d'appui (touche V pour les remonter)
@@ -745,7 +747,7 @@ const ray=new THREE.Raycaster();let last=performance.now();
 /* ---------- plan vu de dessus (touche M) : grille d'un mètre, cotes depuis la façade Glycines (x) et le mur nord du salon (z) ---------- */
 const FURN=[
  [1,'Cuisine vert sauge (plan, zellige, hotte)',3.15,.4],[2,'Grand frigo',4.75,.33],[3,'Poteau blanc',4.2,.95],[4,'Malle et grand tableau vert',1.45,.33],[5,'Table de ferme, banc et chaises',2.55,2.63],[6,'Cheminée et miroir doré',4.8,2.63],[7,'Canapé anthracite',4.6,4.55],[8,'Étagère noire et projecteur',4.9,6.75],[9,'Guitare',4.85,5.95],[10,'Tabouret en X',4.15,6.5],[11,'Kilim et table basse teck',3.45,5.6],[12,'Fauteuil jaune',2.1,5.0],[13,'Fauteuil rond en rotin',1.95,6.15],[14,'Sapin',.75,6.85],[15,'Table à disques (platine, lampe, vinyles, enceinte)',.26,6.22],[16,'Piano (vases, cadres, lavande, cactus) et banquette',.35,5.08],[17,'Lampadaire arc et tabouret d\'atelier',.35,4.0],[18,'Banc, radiateur et tableau',1.95,7.25],[19,'Radiateur (façade Glycines)',.15,2.42],
- [20,'Lit à barrière',1.25,-2.05],[21,'Banquette en rotin',2.62,-1.8],[22,'Armoire noire',2.7,-.95],[23,'Bibliothèque basse',1.65,-.43],[24,'Lampadaire conique',.35,-2.05],[25,'Pouf mouton',.95,-.75],[26,'Placard haut',.2,-2.3],[27,'Tapis blanc',1.4,-1.25],
+ [20,'Lit à barrière',1.25,-2.05],[21,'Banquette en rotin',2.62,-1.8],[22,'Grand meuble bleu',2.57,-.55],[23,'Bibliothèque basse',1.65,-.43],[24,'Lampadaire conique',.35,-2.05],[25,'Pouf mouton',.95,-.75],[26,'Placard haut',.2,-2.3],[27,'Tapis blanc',1.4,-1.25],
  [30,'Porte palière et magnets',6.9,.12],[31,'Radiateur',5.85,.15],[32,'Interphone',7.4,.35],[33,'Trottinette',7.25,.75],[34,'Grande bibliothèque (étagère verte, plaque Lutèce)',5.95,2.42],[35,'Panier et casque',5.05,2.25],
  [40,'Placard deux portes',8.45,2.85],[41,'Penderie du dressing',5.94,2.98],
  [50,'Lit',6.98,5.55],[51,'Tableau rose et noir',7.9,5.55],[52,'Table de nuit côté porte (lampe cuivre, tiroirs)',7.78,4.36],[53,'Chevet et livres',7.75,6.72],[54,'Radiateur',5.45,6.35],[55,'Miroir doré au sol',5.5,5.0],[56,'Fauteuil à vêtements',5.8,7.1],[57,'Portes miroir du dressing',5.94,3.95],[58,'Commode teck à quatre tiroirs',6.78,4.09],
