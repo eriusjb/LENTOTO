@@ -372,12 +372,27 @@ wplane(PZ1-PZ0,RH,'#22344f',PX1-.005,RH/2,(PZ0+PZ1)/2,-Math.PI/2);
 // lit blanc, couette vert d'eau, tête contre le mur bleu nuit
 {const g=grp(PX1-1.02,0,5.55);box(2.0,.32,1.6,'#e6e0d4',0,.2,0,{par:g});box(1.98,.22,1.62,'#dfe7e2',.02,.45,0,{par:g});for(const z of[-.4,.4])box(.4,.14,.6,'#eef2ee',.75,.6,z,{par:g});box(.6,.06,.5,'#2a2f3a',-.2,.58,-.1,{par:g,ry:.4});col(PX1-1.02,5.55,2.0,1.6)}
 // grand tableau rose et noir au-dessus du lit
-{const t=canvasTex(128,128,(c,W,H)=>{c.fillStyle='#e0397a';c.fillRect(0,0,W,H);c.fillStyle='#1d1d22';c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W*.95,H*.25);c.lineTo(0,H*.6);c.fill();c.strokeStyle='#f2d24a';c.lineWidth=2;for(let i=0;i<9;i++){c.beginPath();c.moveTo(W*.55,H*.3);c.lineTo(W*.55+Math.cos(i*.7)*W*.3,H*.3-Math.sin(i*.7)*H*.25);c.stroke()}c.strokeStyle='#f4e8d0';c.beginPath();c.arc(W*.5,H*.55,W*.18,0,6);c.stroke();c.font='bold 20px sans-serif';c.fillStyle='#f2d24a';c.fillText('9 0 V',W*.3,H*.85)});
+{const t=canvasTex(160,160,(c,W,H)=>{c.fillStyle='#c8a070';c.fillRect(0,0,W,H);c.fillStyle='#e23a86';c.beginPath();c.moveTo(14,12);c.lineTo(148,10);c.lineTo(150,140);c.lineTo(12,148);c.fill();c.fillStyle='#1d1a26';c.beginPath();c.moveTo(14,12);c.lineTo(148,10);c.lineTo(14,75);c.fill();
+ c.lineCap='round';c.strokeStyle='#f2d24a';c.lineWidth=3;[[60,20,70,42],[78,14,82,40],[96,16,92,40],[112,20,102,42]].forEach(([a,b2,x,y])=>{c.beginPath();c.moveTo(a,b2);c.lineTo(x,y);c.stroke()});
+ c.lineWidth=1.5;c.strokeStyle='#f4ece4';for(const[ox,s2]of[[60,1],[95,1],[120,-1]]){c.beginPath();c.moveTo(ox,48);c.quadraticCurveTo(ox+16*s2,50,ox+12*s2,70);c.lineTo(ox+18*s2,76);c.lineTo(ox+10*s2,80);c.quadraticCurveTo(ox+12*s2,96,ox,100);c.stroke()}
+ c.strokeStyle='#1a1a1a';c.lineWidth=1.8;c.beginPath();c.moveTo(80,46);c.quadraticCurveTo(66,50,70,70);c.lineTo(64,76);c.lineTo(72,80);c.quadraticCurveTo(70,96,82,100);c.stroke();
+ c.strokeStyle='#4a8ae0';c.lineWidth=2.5;c.beginPath();c.arc(30,104,7,.5,5.5);c.stroke();c.strokeStyle='#f2a83a';c.lineWidth=3;c.beginPath();c.arc(56,102,7,0,6.3);c.moveTo(63,102);c.lineTo(58,120);c.stroke();c.strokeStyle='#f2d24a';c.beginPath();c.arc(80,110,8,0,6.3);c.stroke();c.strokeStyle='#4a8ae0';c.beginPath();c.arc(102,108,7,0,6.3);c.stroke();c.strokeStyle='#f2a83a';c.beginPath();c.moveTo(114,100);c.lineTo(120,114);c.lineTo(128,100);c.stroke();
+ c.strokeStyle='#1a1a1a';c.lineWidth=1;c.beginPath();c.moveTo(72,140);c.lineTo(74,128);c.moveTo(80,140);c.lineTo(80,128);c.stroke();c.fillStyle='#1d1a26';c.font='bold 11px sans-serif';c.fillText('…E CHAUFF',44,146)});
  box(.05,1.2,1.2,'#d6b07a',PX1-.03,1.8,5.55,{shadow:false});wplane(1.05,1.05,new THREE.MeshLambertMaterial({map:t}),PX1-.06,1.8,5.55,-Math.PI/2)}
 // chevets en teck et lampe cuivre à ampoule
 function chevet(x,z){box(.45,.5,.38,'#8a4f2a',x,.35,z);box(.4,.02,.34,'#a0623a',x,.61,z);for(const y of[.28,.45])box(.02,.12,.3,'#6e3c1e',x-.23,y,z,{shadow:false});for(const[dx,dz]of[[-.18,-.15],[.18,-.15],[-.18,.15],[.18,.15]])cyl(.015,.01,.12,'#5a3418',x+dx,.06,z+dz,4);col(x,z,.45,.38)}
-chevet(PX1-.25,4.35);chevet(PX1-.25,6.72);
-cyl(.06,.06,.02,'#b87333',PX1-.3,.63,4.3,8);cyl(.008,.008,.45,'#b87333',PX1-.3,.85,4.3,4);box(.12,.01,.01,'#b87333',PX1-.36,1.07,4.3);sph(.05,'#ffe6b0',PX1-.42,1.0,4.3,{det:1,shadow:false});
+chevet(PX1-.25,6.72);
+// 52 : table de nuit en teck côté porte (d'après la photo de jb) : deux tiroirs, pieds fuselés, lampe arceau cuivre à ampoule
+{const X=PX1-.22,Z=4.36,T='#9a5a2e';box(.36,.34,.5,T,X,.47,Z);box(.38,.02,.52,'#a8663a',X,.645,Z);PAR.dr=[];for(let i=0;i<2;i++){const d=box(.02,.14,.46,'#a0602f',X-.18,.55-i*.16,Z,{shadow:false});box(.012,.025,.12,'#6e3a1a',X-.195,.57-i*.16,Z,{shadow:false});PAR.dr.push(d)}
+ for(const[dx,dz]of[[-.14,-.2],[.14,-.2],[-.14,.2],[.14,.2]])cyl(.018,.012,.3,'#7a4422',X+dx,.15,Z+dz,5,{rz:dx>0?-.06:.06});
+ cyl(.07,.07,.025,'#d8c49a',X+.06,.67,Z+.14,10);cyl(.007,.007,.62,'#c07a4a',X+.08,.98,Z+.14,5);{const a=new THREE.Mesh(new THREE.TorusGeometry(.07,.007,4,10,Math.PI),mat('#c07a4a'));a.position.set(X+.01,1.29,Z+.14);a.rotation.y=0;scene.add(a)}
+ cyl(.007,.007,.12,'#c07a4a',X-.06,1.23,Z+.14,5);cyl(.022,.022,.06,'#c07a4a',X-.06,1.15,Z+.14,6);PAR.bulb=sph(.05,new THREE.MeshLambertMaterial({color:'#e8e0c8',emissive:'#ffcc80',transparent:true,opacity:.85}),X-.06,1.08,Z+.14,{det:1,shadow:false});
+ PAR.lamp=new THREE.PointLight('#ffd9a0',.5,3);PAR.lamp.position.set(X-.15,1.05,Z+.1);scene.add(PAR.lamp);PAR.lampOn=true;
+ for(let i=0;i<4;i++)box(.26,.012,.3,['#2a2a2a','#d8d0c0','#e8e2d0','#f4f0e6'][i],X-.04,.66+i*.013,Z-.12,{ry:i*.08,shadow:false});box(.13,.025,.19,'#3a6ab0',X-.06,.665,Z+.02,{ry:.2});
+ cyl(.03,.03,.15,'#3a4a62',X-.05,.73,Z+.17,8);cyl(.04,.035,.015,'#4ab0d8',X-.12,.66,Z+.08,8);box(.05,.03,.04,'#f4f4f2',X+.02,.67,Z-.02,{shadow:false});
+ col(X,Z,.4,.52)}
+// sac beige et tote noir au pied de la table de nuit
+box(.22,.16,.07,'#d8ccb8',PX1-.62,.08,4.12,{ry:.6});box(.45,.02,.35,'#151515',PX1-.85,.01,4.3,{ry:.3,shadow:false});
 for(let i=0;i<7;i++)box(.18,.04,.25,['#c0392b','#e8e2d0','#1c3d8c','#3a3a3a','#f2b632','#6b4a8a','#e8e2d0'][i],PX1-.25,.64+i*.045,6.72,{ry:i*.3,shadow:false});
 // radiateur et grand miroir doré posé au sol (mur ouest)
 radiator(PX0+.06,6.35,Math.PI/2,10);
@@ -390,7 +405,12 @@ radiator(PX0+.06,6.35,Math.PI/2,10);
 // portes coulissantes miroir / bois clair à cadre alu du dressing (une ouverte)
 for(const[x,z]of[[5.71,PZ0+.03],[5.75,PZ0+.07]]){const g=grp(x,0,z);box(.5,.9,.02,'#e3d5b8',0,2.0,0,{par:g,shadow:false});box(.5,1.5,.015,'#c6d2da',0,.8,0,{par:g,shadow:false});for(const s of[-1,1])box(.03,2.5,.03,'#a8acb0',s*.25,1.25,0,{par:g,shadow:false});box(.5,.03,.03,'#a8acb0',0,1.55,0,{par:g,shadow:false})}
 box(1.18,.05,.1,'#a8acb0',5.94,2.48,PZ0+.05,{shadow:false});
-{const g=grp(6.8,0,PZ0+.25);box(.6,.8,.42,'#8a4f2a',0,.5,0,{par:g});for(let i=0;i<3;i++)box(.56,.22,.02,'#9a5a32',0,.24+i*.25,.22,{par:g,shadow:false});for(const[dx,dz]of[[-.26,-.17],[.26,-.17],[-.26,.17],[.26,.17]])cyl(.015,.012,.12,'#5a3418',dx,.06,dz,4,{par:g});box(.4,.08,.3,'#e8e2d6',0,.94,0,{par:g});box(.25,.06,.2,'#c0392b',.1,.97,.05,{par:g,ry:.4});col(6.8,PZ0+.25,.6,.42)}
+// 58 : commode en teck à quatre tiroirs (poignées en bois filantes, serrure en haut), linge plié dessus, boîtes à chaussures dessous
+{const X=6.78,Z=PZ0+.25,T='#93552c';box(.62,.66,.42,T,X,.53,Z);box(.64,.025,.44,'#a0623a',X,.87,Z);PAR.cd=[];for(let i=0;i<4;i++){const d=box(.58,.145,.02,'#9a5a30',X,.78-i*.16,Z+.215,{shadow:false});box(.54,.02,.03,'#b07040',X,.84-i*.16,Z+.23,{shadow:false});PAR.cd.push(d)}cyl(.01,.01,.01,'#2a1a10',X,.8,Z+.23,6,{rx:Math.PI/2,shadow:false});
+ for(const[dx,dz]of[[-.27,-.17],[.27,-.17],[-.27,.17],[.27,.17]])cyl(.016,.012,.2,'#6e3a1a',X+dx,.1,Z+dz,5);box(.25,.11,.32,'#1b1b1b',X-.14,.06,Z);box(.25,.11,.32,'#2a2a2a',X+.14,.06,Z);
+ PAR.pile=[];[['#f4f2ee',-.15],['#1c2a4a',.12],['#2a2a2a',.15],['#e8e2d8',-.1],['#3a3a4a',.05]].forEach(([c2,dx],i)=>PAR.pile.push(box(.28,.06,.3,c2,X+dx,.91+i*.05,Z,{ry:i*.2})));
+ col(X,Z,.62,.42)}
+box(.3,.02,.42,'#9a9a7a',7.22,.012,PZ0+.5,{ry:.4,shadow:false});
 for(let i=0;i<3;i++)box(.3,.12,.4,['#e8e8e8','#5a5a5a','#d8c8a8'][i],PX0+.3,.06+i*.12,4.5,{ry:i*.2});box(.08,.25,.25,'#1b1b1b',PX0+.65,.13,4.3);
 
 /* la salle de bain (longue et étroite, carrelage marbre gris) */
@@ -577,6 +597,9 @@ const INTER=[
  {x:RX0+.6,z:4.55,r:.6,label:'Gratter la guitare',fn(){audio();[0,7,12,7,5,3].forEach((n,i)=>note(110*Math.pow(2,n/12),i*.12,.3,'sawtooth',.06));toast('Rock !')}},
  {x:BX0+.75,z:6.6,r:.65,label:'Faire couler un bain',fn(){toast('Plouf ! (le canard est déjà dedans)')}},
  {x:PX0+.6,z:5.0,r:.6,label:'Le miroir doré (55)',fn(){openFocus('miroirP')}},
+ {x:PX1-.75,z:4.3,r:.45,label:'La table de nuit (52)',fn(){openFocus('chevetP')}},
+ {x:6.78,z:4.75,r:.4,label:'La commode (58)',fn(){openFocus('commode')}},
+ {x:6.75,z:6.6,r:.4,label:'Le tableau au-dessus du lit (51)',fn(){openFocus('tableauP')}},
  {x:6.0,z:1.9,r:.55,label:'La bibliothèque (34)',fn(){openFocus('biblio')}},
  {x:-.6,z:18.55,r:.75,label:'Rentrer à la maison',fn(){go('entree',6.85,.85,0)}},
  {x:-2.2,z:18.55,r:.75,label:'Sonner chez le voisin',fn(){audio();note(880,0,.25,'sine',.12);note(660,.3,.4,'sine',.12);toast('Personne ne répond…')}},
@@ -679,6 +702,27 @@ box(14.6,.1,11.8,'#4a4640',5.9,-.06,2.6,{shadow:false});
   hs(5.76,1.93,z,.22,.26,.14,'Le sachet kraft',()=>toast('Vide. Juste un ticket de caisse.')),
   hs(6.0,2.45,z,1.0,.3,.24,'L\'étagère verte du haut',()=>toast('Trop haut, il faudrait sauter… (A)')),
   hs(5.05,.3,2.25,.5,.55,.5,'Le panier et le casque de vélo',()=>{if(!give('casque','Casque de vélo','Bleu ciel. Prêt pour la balade.'))toast('Un panier tressé, vide maintenant.')})]};
+ {const X=PX1-.22,Z=4.36;let dr=[false,false],mag=0;const MAGS=['Un article sur les vieux immeubles parisiens.','Les mots croisés, à moitié faits… au stylo.','Un programme de cinéma de la semaine dernière.'];
+ FOCI.chevetP={name:'La table de nuit',cam:{x:X,y:.8,z:Z,yaw:-1.05,d:1.6,p:.35},hs:[
+  hs(X-.06,1.08,Z+.14,.12,.12,.12,()=>PAR.lampOn?'Éteindre la lampe':'Allumer la lampe',()=>{PAR.lampOn=!PAR.lampOn;PAR.lamp.intensity=PAR.lampOn?.5:0;PAR.bulb.material.emissive.set(PAR.lampOn?'#ffcc80':'#000');audio();note(900,0,.05,'square',.04)}),
+  hs(X-.19,.55,Z,.04,.14,.46,()=>dr[0]?'Fermer le tiroir du haut':'Ouvrir le tiroir du haut',()=>{dr[0]=!dr[0];PAR.dr[0].position.x=dr[0]?X-.32:X-.18;if(dr[0]&&!give('boucles','Boucles d\'oreilles','Une paire perdue depuis des semaines. Quelqu\'un va être content !'))toast('Des mouchoirs, une crème pour les mains.')}),
+  hs(X-.19,.39,Z,.04,.14,.46,()=>dr[1]?'Fermer le tiroir du bas':'Ouvrir le tiroir du bas',()=>{dr[1]=!dr[1];PAR.dr[1].position.x=dr[1]?X-.32:X-.18;if(dr[1])toast(has('album')?'Des vieilles lettres… et une photo de l\'immeuble, la même que dans l\'album !':'Des vieilles lettres nouées par un ruban.')}),
+  hs(X-.04,.7,Z-.12,.3,.08,.32,'Les magazines',()=>{toast(MAGS[mag%3]);mag++}),
+  hs(X-.06,.68,Z+.02,.16,.05,.2,'Le livre',()=>toast('Un livre de chevet, marque-page presque à la fin.')),
+  hs(X-.05,.74,Z+.17,.07,.17,.07,'La gourde bleue',()=>toast('Glou glou. De l\'eau fraîche.')),
+  hs(X-.12,.67,Z+.08,.09,.03,.09,'La petite coupelle',()=>{if(!give('bague','Petite bague','Elle traînait dans la coupelle.'))toast('Une coupelle vide.')}),
+  hs(PX1-.62,.1,4.12,.26,.2,.12,'Le sac beige',()=>toast('Clés, portefeuille… tout est là.'))]};
+ }
+ {const X=6.78,Z=PZ0+.25;let cd=[false,false,false,false],folded=0;
+ const finds=[null,['pull','Pull préféré','Enfin retrouvé, tout doux.'],null,['chaussettes','Chaussettes dépareillées','Il en manque toujours une.']];
+ FOCI.commode={name:'La commode',cam:{x:X,y:.75,z:Z,yaw:0,d:1.7,p:.35},hs:[
+  ...[0,1,2,3].map(i=>hs(X,.78-i*.16,Z+.22,.58,.15,.04,()=>cd[i]?'Fermer le tiroir':'Ouvrir le tiroir '+(i+1),()=>{if(i===0&&!cd[0]&&!has('cle')){audio();note(90,0,.15,'square',.06);toast('Fermé à clé… il y a une petite serrure.');return}cd[i]=!cd[i];PAR.cd[i].position.z=cd[i]?Z+.4:Z+.215;if(!cd[i])return;if(i===0){if(!give('carnet','Carnet de croquis','Des dessins de la façade… avec « 9 0 0 » griffonné dans un coin.'))toast('Le tiroir secret est vide maintenant.')}else if(finds[i]){if(!give(...finds[i]))toast('Des vêtements bien rangés.')}else toast('Des vêtements bien rangés.')})),
+  hs(X,1.0,Z,.6,.25,.4,()=>folded<5?'Ranger le linge':'Le linge est rangé',()=>{if(folded<5){PAR.pile[4-folded].visible=false;folded++;toast(folded<5?'Une pile de moins…':'Tout est rangé, bravo !')}}),
+  hs(X,.06,Z,.56,.12,.34,'Les boîtes à chaussures',()=>toast('Des baskets neuves, encore dans leur papier.'))]};
+ FOCI.tableauP={name:'Le tableau rose',cam:{x:PX1-.06,y:1.8,z:5.55,yaw:-Math.PI/2,d:2.4,p:.05},hs:[
+  hs(PX1-.06,1.8,5.55,.06,1.1,1.1,'Regarder le tableau',()=>showNote('Rose et noir, des visages tracés à la craie, des rayons jaunes… et encore ces chiffres « 9 0 0 », comme sur le grand pastel du salon.','Au-dessus du lit')),
+  hs(PX1-.04,1.2,5.55,.06,.12,1.1,'Regarder derrière le cadre',()=>{if(!give('code','Bout de papier « 900 »','Coincé derrière le cadre : « 900 = la date ? »'))toast('Plus rien derrière le cadre.')})]};
+ }
  FOCI.miroirP={name:'Le miroir doré',cam:{x:PX0+.2,y:1.2,z:5.0,yaw:Math.PI/2,d:2.4,p:.1},hs:[
   hs(PX0+.2,1.0,5.0,.08,1.5,.9,'Se regarder',()=>toast(has('casque')?'Avec le casque de vélo, tu as fière allure.':'Le miroir doré dit : très chic.')),
   hs(PX0+.2,2.2,5.0,.08,.3,.6,'Le fronton doré',()=>toast('Des volutes rocaille, un peu de dorure s\'écaille.')),
@@ -704,7 +748,7 @@ const FURN=[
  [20,'Lit à barrière',1.25,-2.05],[21,'Banquette en rotin',2.62,-1.8],[22,'Armoire noire',2.7,-.95],[23,'Bibliothèque basse',1.65,-.43],[24,'Lampadaire conique',.35,-2.05],[25,'Pouf mouton',.95,-.75],[26,'Placard haut',.2,-2.3],[27,'Tapis blanc',1.4,-1.25],
  [30,'Porte palière et magnets',6.9,.12],[31,'Radiateur',5.85,.15],[32,'Interphone',7.4,.35],[33,'Trottinette',7.25,.75],[34,'Grande bibliothèque (étagère verte, plaque Lutèce)',5.95,2.42],[35,'Panier et casque',5.05,2.25],
  [40,'Placard deux portes',8.45,2.85],[41,'Penderie du dressing',5.94,2.98],
- [50,'Lit',6.98,5.55],[51,'Tableau rose et noir',7.9,5.55],[52,'Chevet et lampe cuivre',7.75,4.35],[53,'Chevet et livres',7.75,6.72],[54,'Radiateur',5.45,6.35],[55,'Miroir doré au sol',5.5,5.0],[56,'Fauteuil à vêtements',5.8,7.1],[57,'Portes miroir du dressing',5.94,3.95],[58,'Commode teck',6.8,4.09],
+ [50,'Lit',6.98,5.55],[51,'Tableau rose et noir',7.9,5.55],[52,'Table de nuit côté porte (lampe cuivre, tiroirs)',7.78,4.36],[53,'Chevet et livres',7.75,6.72],[54,'Radiateur',5.45,6.35],[55,'Miroir doré au sol',5.5,5.0],[56,'Fauteuil à vêtements',5.8,7.1],[57,'Portes miroir du dressing',5.94,3.95],[58,'Commode teck à quatre tiroirs',6.78,4.09],
  [60,'Baignoire',8.53,6.7],[61,'WC suspendu',9.3,7.27],[62,'Meuble vasque et miroir',8.4,4.75],[63,'Sèche-serviettes',9.62,4.3],[64,'Peignoir et serviette',9.62,5.4],
  [70,'Lit en rotin',12.1,6.3],[71,'Mur de photos et étagère bleue',10.05,5.9],[72,'Fauteuil gris, pouf, miroir crème, affiche lune, skate',10.4,6.6],[73,'Guitare et ampli',10.2,4.6],[74,'Fauteuil rond en rotin',10.65,4.25],[75,'Bibliothèque et tiroirs',10.9,2.95],[76,'Petit bureau',11.95,2.96],[77,'Piano numérique',12.35,4.9],[78,'Tabouret vert',11.85,4.75],[79,'Poster planètes et miroir soleil',12.5,3.5],[80,'Tapis à motifs',11.25,6.6]];
 let mapOn=false;const MB={x0:-1.2,x1:13.4,z0:-3.2,z1:8.6,lo:0,hi:999};const mcam=new THREE.OrthographicCamera(-1,1,1,-1,.05,5);mcam.position.set(0,RH-.12,0);mcam.up.set(0,0,-1);mcam.lookAt(0,0,0);
