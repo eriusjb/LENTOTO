@@ -57,7 +57,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 </head>
 <body>
 <div id="tl"><div id="title" class="plq">12 rue des Glycines</div><div id="where" class="plq">Le salon</div></div>
-<div id="hint">ZQSD ou flèches pour marcher · Maj pour courir · E pour agir, parler et ouvrir les portes · Espace pour la vue à la première personne (glisser pour regarder, clic sur les objets) · A pour sauter · molette pour zoomer · M pour le plan · V pour les murs</div>
+<div id="hint">ZQSD ou flèches pour marcher · Maj pour courir · E pour agir, parler et ouvrir les portes · Espace pour la vue à la première personne (glisser pour regarder, clic sur les objets) · A pour sauter · molette pour zoomer · M pour le plan · V pour les murs · Manette : stick pour marcher, A agir, B sauter, Y vue 1re personne, Start plan</div>
 <div id="mapBtn" class="plq">Plan (M)</div><div id="mapL"></div><div id="mapLeg"></div><div id="prompt"></div><div id="inv"></div><div id="tip"></div><div id="fbar"><span id="fname"></span><button id="fexit">Retour (Échap)</button></div><div id="note"></div><div id="menu"></div><div id="toast"></div><div id="fade"></div>
 <div id="touch"><div id="joy"><div id="knob"></div></div><div id="bA" class="tb">ACTION</div><div id="bB" class="tb">COURIR</div><div id="bJ" class="tb">SAUT</div><div id="bV" class="tb">VUE</div></div>
 <div id="persoBtn" class="plq">Personnage (C)</div><div id="say"></div><div id="cross"></div><div id="pick"><div class="in"><h2>Qui veux-tu jouer ?</h2><p>Les autres sont à la maison. Va leur parler avec E. Espace : vue à la première personne.</p><div class="row" id="pickRow"></div></div></div>
@@ -1035,10 +1035,23 @@ function mapFit(){const cx=(MB.x0+MB.x1)/2,cz=(MB.z0+MB.z1)/2,w=MB.x1-MB.x0,d=MB
  for(let z=Math.ceil(MB.z0);z<=Math.floor(MB.z1);z++){const[a,b]=pt(MB.x0+.35,z);const e=document.createElement('i');e.textContent=z+' m';e.style.left=a+'px';e.style.top=b+'px';L.appendChild(e)}}
 function toggleMap(){mapOn=!mapOn;grid.visible=mapOn;$('#mapL').classList.toggle('on',mapOn);$('#mapLeg').classList.toggle('on',mapOn);$('#hint').style.display=mapOn?'none':'';$('#mapBtn').textContent=mapOn?'Retour au jeu (M)':'Plan (M)';if(mapOn)mapFit()}
 $('#mapBtn').addEventListener('click',toggleMap);addEventListener('keydown',e=>{if(e.code==='KeyM')toggleMap()});addEventListener('resize',()=>{if(mapOn)mapFit()});
-function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;P.t+=dt;
+/* manette USB / Bluetooth (Gamepad API) */
+const GP={x:0,y:0,run:false,prev:[],seen:false};addEventListener('gamepadconnected',e=>{GP.seen=true;toast('Manette détectée : '+(e.gamepad.id||'').slice(0,28))});
+function pollPad(dt){const pads=navigator.getGamepads?navigator.getGamepads():[];let g=null;for(const q of pads)if(q&&q.connected){g=q;break}if(!g){GP.x=GP.y=0;GP.run=false;return}
+ const dz=v=>Math.abs(v)<.18?0:v,b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),hit=i=>b(i)&&!GP.prev[i];
+ let x=dz(g.axes[0]||0),y=dz(g.axes[1]||0);if(b(14))x=-1;if(b(15))x=1;if(b(12))y=-1;if(b(13))y=1;GP.x=x;GP.y=y;
+ GP.run=b(2)||b(7)||b(5);const rx=dz(g.axes[2]||0),ry=dz(g.axes[3]||0);
+ if(FP){FPY-=rx*dt*2.6;FPP=Math.max(-1.2,Math.min(1.2,FPP-ry*dt*1.8))}
+ const pick=$('#pick').classList.contains('on');
+ if(pick){if(hit(0))choose(Object.keys(CH)[0]);}
+ else{if(hit(0)){if(FOCUS){}else act=true;audio()}
+  if(hit(1)){if(FOCUS)closeFocus();else if(MENU)closeMenu();else jump()}
+  if(hit(3)&&!FOCUS)toggleFP();if(hit(9))toggleMap();if(hit(8)&&!FOCUS)openPick()}
+ GP.prev=g.buttons.map(q=>q.pressed)}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;P.t+=dt;pollPad(dt);
  if(FP){const tr=(K.ArrowLeft?1:0)-(K.ArrowRight?1:0);FPY+=tr*dt*2.2;if(joy.id===null&&false){}}
- let ix=(K.KeyD||(!FP&&K.ArrowRight)?1:0)-(K.KeyA||(!FP&&K.ArrowLeft)?1:0),iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.KeyZ||K.ArrowUp?1:0);if(joy.id!==null){ix=joy.x;iz=joy.y}
- const m=Math.hypot(ix,iz),run=K.ShiftLeft||K.ShiftRight||runT;
+ let ix=(K.KeyD||(!FP&&K.ArrowRight)?1:0)-(K.KeyA||(!FP&&K.ArrowLeft)?1:0),iz=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.KeyZ||K.ArrowUp?1:0);if(joy.id!==null){ix=joy.x;iz=joy.y}if(GP.x||GP.y){ix=GP.x;iz=GP.y}
+ const m=Math.hypot(ix,iz),run=K.ShiftLeft||K.ShiftRight||runT||GP.run;
  if(m>.1){const nx=ix/Math.max(1,m),nz=iz/Math.max(1,m),s=(run?3.8:1.8)*Math.min(1,m);let vx,vz;if(FP){const fw=-nz,fx=Math.sin(FPY),fz=Math.cos(FPY);vx=(fx*fw-fz*nx)*s;vz=(fz*fw+fx*nx)*s}else{const cy=Math.cos(camYaw),sy=Math.sin(camYaw);vx=(cy*nx+sy*nz)*s;vz=(-sy*nx+cy*nz)*s}const o={x:P.x+vx*dt,z:P.z+vz*dt};collide(o,.19);collide(o,.19);
   // aide au passage des portes : recentre doucement le personnage dans l'embrasure
   for(const D of DOORS){if(D.open===false)continue;if(Math.abs(-vx*D.uz+vz*D.ux)<Math.abs(vx*D.ux+vz*D.uz)*1.2)continue;const rx=o.x-D.x,rz=o.z-D.z,u=rx*D.ux+rz*D.uz,v=-rx*D.uz+rz*D.ux;if(Math.abs(v)<D.ht+.55&&Math.abs(u)<D.hw+.3&&Math.abs(u)>D.hw-.32){const push=Math.sign(u)*Math.min(Math.abs(u)-(D.hw-.32),s*dt*.9);o.x-=D.ux*push;o.z-=D.uz*push}}
